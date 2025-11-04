@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Cyberpunk Tech Theme - Dark Mode Only */
+    --background: 240 10% 4%;
+    --foreground: 180 100% 95%;
+
+    --card: 240 8% 8%;
+    --card-foreground: 180 100% 95%;
+
+    --popover: 240 8% 6%;
+    --popover-foreground: 180 100% 95%;
+
+    /* Cyan Electric Primary */
+    --primary: 186 100% 50%;
+    --primary-foreground: 240 10% 4%;
+
+    /* Matrix Green Secondary */
+    --secondary: 123 100% 50%;
+    --secondary-foreground: 240 10% 4%;
+
+    --muted: 240 8% 15%;
+    --muted-foreground: 180 20% 60%;
+
+    /* Purple Neon Accent */
+    --accent: 270 100% 65%;
+    --accent-foreground: 240 10% 4%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 180 100% 95%;
+
+    --border: 240 20% 20%;
+    --input: 240 20% 15%;
+    --ring: 186 100% 50%;
+
+    --radius: 0.5rem;
+
+    /* Custom Design Tokens */
+    --neon-cyan: 186 100% 50%;
+    --neon-green: 123 100% 50%;
+    --neon-purple: 270 100% 65%;
+    --tech-gray: 240 8% 15%;
+    
+    /* Glow Effects */
+    --glow-cyan: 0 0 20px hsl(186 100% 50% / 0.5);
+    --glow-green: 0 0 20px hsl(123 100% 50% / 0.5);
+    --glow-purple: 0 0 20px hsl(270 100% 65% / 0.5);
+    
+    /* Gradients */
+    --gradient-cyber: linear-gradient(135deg, hsl(186 100% 50% / 0.2), hsl(270 100% 65% / 0.2));
+    --gradient-tech: linear-gradient(180deg, hsl(240 10% 4%), hsl(240 8% 8%));
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  /* Tech Grid Background */
+  .tech-grid {
+    background-image: 
+      linear-gradient(to right, hsl(186 100% 50% / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(186 100% 50% / 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  /* Scanline Effect */
+  .scanline {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .scanline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      to bottom,
+      transparent 50%,
+      hsl(186 100% 50% / 0.02) 50%
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+    animation: scan 8s linear infinite;
+  }
+
+  @keyframes scan {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(100%); }
+  }
+
+  /* Glitch Effect */
+  .glitch {
+    position: relative;
+    animation: glitch-anim 3s infinite;
+  }
+
+  @keyframes glitch-anim {
+    0%, 90%, 100% { transform: translate(0); }
+    91% { transform: translate(-2px, 2px); }
+    92% { transform: translate(2px, -2px); }
+    93% { transform: translate(-2px, 2px); }
+  }
+
+  /* Neon Glow */
+  .neon-glow {
+    text-shadow: 
+      0 0 10px hsl(var(--primary)),
+      0 0 20px hsl(var(--primary)),
+      0 0 30px hsl(var(--primary));
+  }
+
+  /* Smooth Scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
